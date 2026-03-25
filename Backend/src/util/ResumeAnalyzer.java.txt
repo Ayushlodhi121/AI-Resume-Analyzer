@@ -1,0 +1,35 @@
+package util;
+
+import java.util.Arrays;
+import java.util.List;
+
+public class ResumeAnalyzer {
+
+    static List<String> keywords = Arrays.asList("java", "react", "mysql", "spring");
+
+    public static int calculateScore(String skills) {
+        int score = 0;
+
+        skills = skills.toLowerCase();
+
+        for (String keyword : keywords) {
+            if (skills.contains(keyword)) {
+                score += 20;
+            }
+        }
+
+        return score;
+    }
+
+    public static String recommendRole(String skills) {
+        skills = skills.toLowerCase();
+
+        if (skills.contains("react") && skills.contains("java")) {
+            return "Full Stack Developer";
+        } else if (skills.contains("java")) {
+            return "Backend Developer";
+        } else {
+            return "Frontend Developer";
+        }
+    }
+}

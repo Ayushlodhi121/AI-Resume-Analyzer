@@ -1,0 +1,34 @@
+package controller;
+
+import java.io.IOException;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+import dao.ResumeDAO;
+import model.Resume;
+import util.ResumeAnalyzer;
+
+public class ResumeServlet extends HttpServlet {
+
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String name = request.getParameter("name");
+        String skills = request.getParameter("skills");
+
+        int score = ResumeAnalyzer.calculateScore(skills);
+        String role = ResumeAnalyzer.recommendRole(skills);
+
+        Resume resume = new Resume();
+        resume.setName(name);
+        resume.setSkills(skills);
+        resume.setScore(score);
+        resume.setRecommendedRole(role);
+
+        ResumeDAO dao = new ResumeDAO();
+        dao.saveResume(resume);
+
+        response.setContentType("text/plain");
+        response.getWriter().write("Score: " + score + " | Recommended Role: " + role);
+    }
+}

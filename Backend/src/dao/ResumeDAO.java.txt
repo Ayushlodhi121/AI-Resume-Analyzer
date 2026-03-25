@@ -1,0 +1,28 @@
+package dao;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import util.DBConnection;
+import model.Resume;
+
+public class ResumeDAO {
+
+    public void saveResume(Resume resume) {
+        try {
+            Connection conn = DBConnection.getConnection();
+
+            String query = "INSERT INTO resumes(name, skills, score, recommended_role) VALUES (?, ?, ?, ?)";
+
+            PreparedStatement ps = conn.prepareStatement(query);
+            ps.setString(1, resume.getName());
+            ps.setString(2, resume.getSkills());
+            ps.setInt(3, resume.getScore());
+            ps.setString(4, resume.getRecommendedRole());
+
+            ps.executeUpdate();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}

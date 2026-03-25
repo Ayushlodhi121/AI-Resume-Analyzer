@@ -1,0 +1,44 @@
+import React, { useState } from "react";
+
+function App() {
+  const [name, setName] = useState("");
+  const [skills, setSkills] = useState("");
+  const [result, setResult] = useState("");
+
+  const handleSubmit = async () => {
+    const response = await fetch("http://localhost:8080/ResumeAnalyzer/analyze", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: `name=${name}&skills=${skills}`
+    });
+
+    const data = await response.text();
+    setResult(data);
+  };
+
+  return (
+    <div style={{ padding: "20px" }}>
+      <h2>AI Resume Analyzer</h2>
+
+      <input
+        placeholder="Enter Name"
+        onChange={(e) => setName(e.target.value)}
+      />
+      <br /><br />
+
+      <textarea
+        placeholder="Enter Skills (e.g. Java, React)"
+        onChange={(e) => setSkills(e.target.value)}
+      />
+      <br /><br />
+
+      <button onClick={handleSubmit}>Analyze Resume</button>
+
+      <h3>{result}</h3>
+    </div>
+  );
+}
+
+export default App;
